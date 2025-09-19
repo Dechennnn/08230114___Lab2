@@ -1,0 +1,193 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Navigation */
+header {
+  background: #ffe6f0;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+nav .logo {
+  color: #ff4da6;
+  font-size: 1.5rem;
+}
+nav ul {
+  display: flex;
+  gap: 1rem;
+}
+nav ul li a {
+  text-decoration: none;
+  color: #555;
+  font-weight: 500;
+}
+nav ul li a:hover {
+  color: #ff4da6;
+}
+
+/* Hero Section with Gradient + Image */
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 2rem;
+  gap: 2rem;
+  flex-wrap: wrap;
+
+  /* Gradient overlay + your background image */
+  background: 
+    linear-gradient(120deg, rgba(255, 204, 213, 0.7), rgba(255, 230, 240, 0.7), rgba(255, 182, 193, 0.7)),
+    url("bg.jpg");  /* 🔹 Save your image as bg.jpg in the same folder as your HTML */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+
+  animation: heroGradient 12s ease infinite;
+  color: #333;
+}
+
+@keyframes heroGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.profile-pic img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 5px solid #ffccd5;
+  object-fit: cover;
+}
+.intro-text h2 {
+  font-size: 2rem;
+  color: #333;
+}
+.intro-text span {
+  color: #ff4da6;
+}
+.intro-text p {
+  font-size: 1.1rem;
+  color: #666;
+}
+
+/* Section Styling */
+section {
+  padding: 3rem 2rem;
+  text-align: center;
+}
+section h2 {
+  margin-bottom: 1rem;
+  color: #ff4da6;
+}
+section ul {
+  list-style: none;
+  padding: 0;
+}
+section ul li {
+  margin: 0.5rem 0;
+}
+
+/* Skills Grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* Projects Grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Project Card */
+.project-card {
+  background: #fdf5f9;
+  border: 2px solid #ffccd5;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 1rem auto;
+  max-width: 600px;
+  text-align: left;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.05);
+}
+.project-card h3 {
+  color: #ff4da6;
+  margin-bottom: 0.5rem;
+}
+.project-card p {
+  color: #555;
+  margin-bottom: 1rem;
+}
+.project-link {
+  text-decoration: none;
+  background: #ff4da6;
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: bold;
+}
+.project-link:hover {
+  background: #ff1a75;
+}
+
+/* Contact Form */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 400px;
+  margin: 1rem auto;
+}
+form input, form textarea {
+  padding: 0.7rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+form button {
+  background: #ff4da6;
+  color: #fff;
+  border: none;
+  padding: 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+form button:hover {
+  background: #ff1a75;
+}
+
+/* Footer */
+footer {
+  background: #ffe6f0;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 850px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+  .skills-grid, .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
